@@ -32,102 +32,6 @@ body,
   -webkit-font-smoothing: antialiased;
 }
 
-/* Auth Gate */
-.auth-shell {
-  min-height: 100%;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 440px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-.auth-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.auth-header h1 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.auth-header p {
-  margin: 2px 0 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.brand-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.auth-form label {
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.token-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.token-input-wrap .input-icon {
-  position: absolute;
-  left: 12px;
-  color: var(--text-muted);
-}
-
-.token-input-wrap input {
-  width: 100%;
-  padding: 10px 12px 10px 36px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.9rem;
-  outline: none;
-}
-
-.token-input-wrap input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-}
-
-.auth-hint {
-  margin: 0 0 6px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.auth-hint code {
-  background: var(--surface-muted);
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-}
-
 /* Main Assistant Layout */
 .assistant-layout {
   min-height: 100%;
@@ -165,15 +69,6 @@ body,
 .brand-title {
   font-weight: 700;
   font-size: 0.98rem;
-}
-
-.status-pill {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
 }
 
 .shortcut-hint {
@@ -529,24 +424,6 @@ kbd {
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.btn-ghost:hover {
-  color: var(--text);
-  background: var(--surface-muted);
 }
 
 .error-banner {

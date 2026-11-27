@@ -129,7 +129,7 @@ const VIEW_META = {
   },
 };
 
-export default function IntegrationDashboard({ token, onUnauthorized, onSignOut }) {
+export default function IntegrationDashboard() {
   const [activeView, setActiveView] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -196,16 +196,12 @@ export default function IntegrationDashboard({ token, onUnauthorized, onSignOut 
     }
     setTestingConn(true);
     try {
-      const res = await checkBukiHealth(token);
+      const res = await checkBukiHealth();
       showToast(
         `Connected to ${res.target} (status: ${res.upstream?.status || 'ok'}).`,
         'success'
       );
     } catch (err) {
-      if (err.status === 401) {
-        onUnauthorized(err.message);
-        return;
-      }
       showToast(err.message || 'Failed to reach upstream Buki backend.', 'error');
     } finally {
       setTestingConn(false);
@@ -418,16 +414,6 @@ export default function IntegrationDashboard({ token, onUnauthorized, onSignOut 
               </div>
             )}
           </div>
-          {!sidebarCollapsed && onSignOut && (
-            <button
-              type="button"
-              onClick={onSignOut}
-              title="Sign out"
-              className="p-1.5 rounded-sm text-light-outline hover:text-light-error hover:bg-light-error-container"
-            >
-              <span className="material-symbols-outlined text-[18px]">logout</span>
-            </button>
-          )}
         </div>
       </aside>
 
@@ -492,7 +478,7 @@ export default function IntegrationDashboard({ token, onUnauthorized, onSignOut 
           {/* Assistant View */}
           {activeView === 'assistant' && (
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
-              <QueryAssistant token={token} onUnauthorized={onUnauthorized} onSignOut={onSignOut} />
+              <QueryAssistant />
             </div>
           )}
 

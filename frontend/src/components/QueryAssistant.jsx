@@ -8,7 +8,6 @@ import {
   Copy,
   CornerDownLeft,
   Loader2,
-  LogOut,
   RotateCcw,
   Sparkles,
   Terminal,
@@ -38,7 +37,7 @@ function ResponseSkeleton() {
   );
 }
 
-export default function QueryAssistant({ token, onUnauthorized, onSignOut }) {
+export default function QueryAssistant() {
   const [query, setQuery] = useState('');
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -87,7 +86,7 @@ export default function QueryAssistant({ token, onUnauthorized, onSignOut }) {
     setLoading(true);
 
     try {
-      const result = await submitSageQuery({ query: trimmed, token });
+      const result = await submitSageQuery({ query: trimmed });
       setEntries((prev) => [
         ...prev,
         {
@@ -100,10 +99,6 @@ export default function QueryAssistant({ token, onUnauthorized, onSignOut }) {
       ]);
       setQuery('');
     } catch (err) {
-      if (err.status === 401) {
-        onUnauthorized('Your Buki session token was rejected or expired. Please re-authenticate.');
-        return;
-      }
       setError({
         code: err.code || 'ERROR',
         message: err.message || 'Failed to fetch answer from Sage.',
@@ -150,17 +145,12 @@ export default function QueryAssistant({ token, onUnauthorized, onSignOut }) {
         <div className="topbar-left">
           <div className="brand-dot" />
           <span className="brand-title">Buki × Sage</span>
-          <span className="status-pill">Authenticated</span>
         </div>
 
         <div className="topbar-right">
           <span className="shortcut-hint">
             <kbd>Ctrl</kbd>+<kbd>K</kbd> to focus
           </span>
-          <button type="button" className="btn-ghost" onClick={onSignOut}>
-            <LogOut size={14} />
-            Sign out
-          </button>
         </div>
       </header>
 
@@ -172,7 +162,7 @@ export default function QueryAssistant({ token, onUnauthorized, onSignOut }) {
             </div>
             <h2>Ask Sage anything about Buki workflows</h2>
             <p>
-              Instant contextual answers with 3-second SLA timeout protection and token-authenticated
+              Instant contextual answers with 3-second SLA timeout protection and server-managed
               access.
             </p>
             <div className="prompt-chips">

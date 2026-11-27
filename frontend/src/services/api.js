@@ -20,7 +20,7 @@ export class ApiClientError extends Error {
   }
 }
 
-async function requestJson(path, { method = 'GET', token = '', body } = {}) {
+async function requestJson(path, { method = 'GET', body } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
 
@@ -31,9 +31,6 @@ async function requestJson(path, { method = 'GET', token = '', body } = {}) {
 
     if (body !== undefined) {
       headers['Content-Type'] = 'application/json';
-    }
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
     }
 
     const res = await fetch(buildApiUrl(path), {
@@ -82,18 +79,13 @@ export function fetchHealth() {
   return requestJson('/api/health');
 }
 
-export function checkBukiHealth(token) {
-  return requestJson('/api/buki/health', { method: 'GET', token });
+export function checkBukiHealth() {
+  return requestJson('/api/buki/health', { method: 'GET' });
 }
 
-export function verifySessionToken(token) {
-  return requestJson('/api/query/history', { method: 'GET', token });
-}
-
-export function submitSageQuery({ query, token }) {
+export function submitSageQuery({ query }) {
   return requestJson('/api/query', {
     method: 'POST',
-    token,
     body: { query },
   });
 }

@@ -56,6 +56,16 @@ function resolveBukiUrl(env = process.env) {
 
 const resolvedToken = resolveBukiApiToken(process.env);
 
+/**
+ * The deployed UI no longer prompts for a bearer token, so requests without an
+ * Authorization header are auto-authenticated using the server-side token by
+ * default. Set SKIP_TOKEN_PROMPT=false explicitly to require client tokens.
+ */
+function resolveSkipTokenPrompt(env = process.env) {
+  const raw = env.SKIP_TOKEN_PROMPT ?? env.AUTO_AUTH ?? 'true';
+  return raw === 'true';
+}
+
 const config = {
   port: parsePositiveInt(process.env.PORT, 5000),
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -67,8 +77,7 @@ const config = {
   bukiUrl: resolveBukiUrl(process.env),
   bukiApiToken: resolvedToken,
   bukiTimeoutMs: parsePositiveInt(process.env.BUKI_TIMEOUT_MS, 15000),
-  skipTokenPrompt:
-    process.env.SKIP_TOKEN_PROMPT === 'true' || process.env.AUTO_AUTH === 'true',
+  skipTokenPrompt: resolveSkipTokenPrompt(process.env),
   sageApiUrl: normalizeBaseUrl(process.env.SAGE_API_URL || ''),
   sageApiKey: (process.env.SAGE_API_KEY || resolvedToken || '').trim(),
   sageTimeoutMs: parsePositiveInt(process.env.SAGE_TIMEOUT_MS, 3000),
@@ -113,6 +122,7 @@ module.exports = {
   DEFAULT_BUKI_URL,
   resolveBukiUrl,
   resolveBukiApiToken,
+  resolveSkipTokenPrompt,
   parseCorsOrigin,
   validateConfig,
 };
