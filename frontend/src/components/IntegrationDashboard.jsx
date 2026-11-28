@@ -155,7 +155,6 @@ export default function IntegrationDashboard() {
   const [expandedLogIds, setExpandedLogIds] = useState(() => new Set(['log-1']));
 
   const [toggles, setToggles] = useState({ realtime: true, hourly: true, daily: false });
-  const [showSecret, setShowSecret] = useState(false);
 
   const [toast, setToast] = useState(null);
 
@@ -888,47 +887,6 @@ export default function IntegrationDashboard() {
                 ))}
               </div>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  showToast('Sage API credentials and webhook configuration saved.', 'success');
-                }}
-                className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg"
-              >
-                <div className="border-b border-light-outline-variant pb-gutter-md">
-                  <h2 className="font-headline text-[18px] font-semibold">Sage API Credentials &amp; Webhooks</h2>
-                  <p className="text-[13px] text-light-on-surface-variant">
-                    Target Buki URL: <span className="font-mono">{healthInfo?.bukiUrl || 'https://my-buki.onrender.com'}</span>
-                  </p>
-                </div>
-                <label className="flex flex-col gap-gutter-xs">
-                  <span className="text-[13px] font-medium">API Client Secret</span>
-                  <div className="relative">
-                    <input
-                      type={showSecret ? 'text' : 'password'}
-                      defaultValue="sk_live_sage_98a7f6d4c2b10e4a"
-                      className="w-full pl-gutter-md pr-10 py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline font-mono text-[13px] focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowSecret((s) => !s)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-outline"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        {showSecret ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
-                  </div>
-                </label>
-                <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    className="px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary text-[13px] font-medium"
-                  >
-                    Save Configuration
-                  </button>
-                </div>
-              </form>
             </section>
           )}
         </div>
