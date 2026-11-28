@@ -15,15 +15,7 @@ services:
         generateValue: true
       - key: SKIP_TOKEN_PROMPT
         value: "true"
-      - key: SAGE_MOCK_MODE
-        value: "false"
-      - key: SAGE_TIMEOUT_MS
-        value: "3000"
       - key: BUKI_TIMEOUT_MS
         value: "15000"
       - key: MONGODB_URI
-        sync: false
-      - key: SAGE_API_URL
-        sync: false
-      - key: SAGE_API_KEY
         sync: false

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import QueryAssistant from './QueryAssistant';
 import { checkBukiHealth, fetchHealth } from '../services/api';
 
 const INITIAL_MAPPINGS = [
@@ -111,10 +110,7 @@ const VIEW_META = {
     title: 'Integration Overview',
     subtitle: 'Monitor Sage ledger health, expense category mappings, and automated sync activity.',
   },
-  assistant: {
-    title: 'Buki × Sage Assistant',
-    subtitle: 'Ask questions against your connected Buki & Sage workspace.',
-  },
+
   mappings: {
     title: 'Account & Tax Mappings',
     subtitle: 'Map Buki expense categories and tax codes to your Sage Intacct Chart of Accounts.',
@@ -288,7 +284,7 @@ export default function IntegrationDashboard() {
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
-    { id: 'assistant', label: 'Sage Assistant', icon: 'sparkles' },
+
     { id: 'mappings', label: 'Mappings', icon: 'account_tree', badge: unmappedCount, badgeTone: 'warning' },
     { id: 'logs', label: 'Sync Logs', icon: 'receipt_long', badge: failedCount, badgeTone: 'error' },
     { id: 'settings', label: 'Settings', icon: 'settings' },
@@ -428,7 +424,7 @@ export default function IntegrationDashboard() {
             <div className="inline-flex flex-wrap items-center p-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant self-start">
               {[
                 { id: 'dashboard', label: 'Overview' },
-                { id: 'assistant', label: 'Sage Assistant' },
+
                 { id: 'mappings', label: 'Mappings' },
                 { id: 'logs', label: 'Sync Logs' },
                 { id: 'settings', label: 'Settings' },
@@ -471,13 +467,6 @@ export default function IntegrationDashboard() {
               <button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification">
                 <span className="material-symbols-outlined text-[18px]">close</span>
               </button>
-            </div>
-          )}
-
-          {/* Assistant View */}
-          {activeView === 'assistant' && (
-            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
-              <QueryAssistant />
             </div>
           )}
 

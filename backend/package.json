@@ -1,7 +1,7 @@
 {
-  "name": "buki-sage-backend",
+  "name": "buki-backend",
   "version": "1.0.0",
-  "description": "Express + MongoDB backend for Bring Sage into Buki internal assistant",
+  "description": "Express + MongoDB backend for Buki",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

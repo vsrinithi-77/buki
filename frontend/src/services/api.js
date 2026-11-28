@@ -83,9 +83,4 @@ export function checkBukiHealth() {
   return requestJson('/api/buki/health', { method: 'GET' });
 }
 
-export function submitSageQuery({ query }) {
-  return requestJson('/api/query', {
-    method: 'POST',
-    body: { query },
-  });
-}
+

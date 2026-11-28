@@ -4,15 +4,13 @@ const express = require('express');
 const cors = require('cors');
 const config = require('./config/env');
 const { isDatabaseConnected } = require('./config/db');
-const { createQueryRouter } = require('./routes/query');
 const { requireAuth } = require('./middleware/auth');
-const { SageServiceError } = require('./services/sageConnector');
 const { defaultBukiClient, BukiClientError } = require('./services/bukiClient');
 
 /**
  * Builds the Express application with injectable dependencies for clean testing.
  */
-function createApp({ authMiddleware, sageConnector, bukiClient = defaultBukiClient } = {}) {
+function createApp({ authMiddleware, bukiClient = defaultBukiClient } = {}) {
   const app = express();
 
   app.use(
@@ -40,15 +38,10 @@ function createApp({ authMiddleware, sageConnector, bukiClient = defaultBukiClie
   });
 
   app.get('/api/health', (_req, res) => {
-    const isMock = sageConnector?.mockMode ?? config.sageMockMode;
-    const hasSageUrl = Boolean(sageConnector?.apiUrl ?? config.sageApiUrl);
-
     res.status(200).json({
       ok: true,
-      service: 'buki-sage-backend',
+      service: 'buki-backend',
       database: isDatabaseConnected() ? 'connected' : 'disconnected',
-      sageMode: isMock ? 'mock' : hasSageUrl ? 'live' : 'buki-upstream',
-      timeoutMs: sageConnector?.timeoutMs ?? config.sageTimeoutMs,
       bukiUrl: bukiClient?.baseUrl || config.bukiUrl,
       bukiTokenConfigured: Boolean(bukiClient?.apiToken || config.bukiApiToken),
       skipTokenPrompt: Boolean(config.skipTokenPrompt),
@@ -68,8 +61,6 @@ function createApp({ authMiddleware, sageConnector, bukiClient = defaultBukiClie
       return next(err);
     }
   });
-
-  app.use('/api/query', createQueryRouter({ authMiddleware, sageConnector }));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({
@@ -93,7 +84,7 @@ function createApp({ authMiddleware, sageConnector, bukiClient = defaultBukiClie
     app.get('/', (_req, res) => {
       res.status(200).json({
         ok: true,
-        service: 'buki-sage-backend',
+        service: 'buki-backend',
         health: '/api/health',
       });
     });
@@ -110,7 +101,7 @@ function createApp({ authMiddleware, sageConnector, bukiClient = defaultBukiClie
   }
 
   app.use((err, _req, res, _next) => {
-    if (err instanceof SageServiceError || err instanceof BukiClientError) {
+    if (err instanceof BukiClientError) {
       return res.status(err.statusCode).json({
         ok: false,
         error: {

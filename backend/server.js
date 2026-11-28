@@ -13,7 +13,7 @@ async function startServer() {
   const app = createApp();
   app.listen(config.port, () => {
     console.log(
-      `[server] Buki Sage backend listening on http://localhost:${config.port} (mockMode=${config.sageMockMode}, bukiUrl=${config.bukiUrl})`
+      `[server] Buki backend listening on http://localhost:${config.port} (bukiUrl=${config.bukiUrl})`
     );
   });
 }
