@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+.bg-light-surface {
+  background: transparent !important;
+}
+
 :root {
   --bg: #f5f7fb;
   --surface: #ffffff;
@@ -76,7 +80,7 @@ body,
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--bg);
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #f1f5f9 100%);
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
