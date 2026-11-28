@@ -907,7 +907,7 @@ export default function IntegrationDashboard() {
                     <input
                       type={showSecret ? 'text' : 'password'}
                       defaultValue="sk_live_sage_98a7f6d4c2b10e4a"
-                      className="w-full pl-gutter-md pr-10 py-gutter-sm rounded-sm border border-light-outline-variant font-mono text-[13px]"
+                      className="w-full pl-gutter-md pr-10 py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline font-mono text-[13px] focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
                     />
                     <button
                       type="button"
