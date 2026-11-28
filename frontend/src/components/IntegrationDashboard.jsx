@@ -839,7 +839,7 @@ export default function IntegrationDashboard() {
 
           {/* Settings Section */}
           {activeView === 'settings' && (
-            <section className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-start">
+            <section className="settings-view grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-start">
               <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
                 <div className="border-b border-light-outline-variant pb-gutter-md">
                   <h2 className="font-headline text-[18px] font-semibold">Automated Sync Frequency</h2>

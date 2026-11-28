@@ -465,3 +465,42 @@ kbd {
     transform: rotate(360deg);
   }
 }
+
+/* Connector Settings: prevent accidental text selection on non-editable UI */
+.settings-view h1,
+.settings-view h2,
+.settings-view h3,
+.settings-view h4,
+.settings-view h5,
+.settings-view h6,
+.settings-view p,
+.settings-view label,
+.settings-view button,
+.settings-view span,
+.settings-view .material-symbols-outlined {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inputs remain fully editable and selectable */
+.settings-view input,
+.settings-view select,
+.settings-view textarea,
+.settings-view [contenteditable='true'] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Clear, intentional selection styling for editable fields only */
+.settings-view input::selection,
+.settings-view select::selection,
+.settings-view textarea::selection,
+.settings-view [contenteditable='true']::selection {
+  background: rgba(15, 118, 110, 0.24);
+  color: #0f172a;
+}
