@@ -1,0 +1,56 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#f8fafc',
+        'light-surface-container': '#f1f5f9',
+        'light-surface-container-low': '#f8fafc',
+        'light-surface-container-lowest': '#ffffff',
+        'light-on-surface': '#0f172a',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#cbd5e1',
+        'light-outline-variant': '#e2e8f0',
+        'light-primary': '#4f46e5',
+        'light-on-primary': '#ffffff',
+        'light-error': '#dc2626',
+        'light-error-container': '#fef2f2',
+        'light-on-error-container': '#991b1b',
+        'light-scrim': '#0f172a',
+        'light-inverse-surface': '#0f172a',
+        'light-inverse-on-surface': '#f8fafc',
+        'success-container': '#dcfce7',
+        'on-success-container': '#166534',
+        warning: '#d97706',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        headline: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+      },
+      borderRadius: {
+        xs: '4px',
+        sm: '8px',
+        DEFAULT: '12px',
+        lg: '16px',
+        xl: '20px',
+      },
+      boxShadow: {
+        xs: '0 1px 2px rgba(15,23,42,0.04)',
+        sm: '0 2px 8px rgba(15,23,42,0.06)',
+        md: '0 8px 24px rgba(15,23,42,0.08)',
+        lg: '0 16px 40px rgba(15,23,42,0.10)',
+      },
+    },
+  },
+  plugins: [],
+};
